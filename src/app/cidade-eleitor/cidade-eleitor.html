@@ -1,0 +1,27 @@
+<div id="div-form">
+    <h2>Formulário de Registro de Eleitores por Cidade</h2>
+  
+    <form id="formulario">
+      <label for="nomeC">Nome da Cidade:</label>
+      <input type="text" name="nomeC" id="nomeC" required [(ngModel)]="nome_cidade" />
+  
+      <label for="qtd_eleitores">Quantidade de Eleitores: </label>
+      <input type="number" name="qtd_eleitores" id="qtd_eleitores" required [(ngModel)]="quantidade_eleitores" />
+  
+      <div id="btns">
+        <button type="button" id="btnAdicionar" (click)="addCidade()">Adicionar</button>
+        <button type="reset" id="btnLimpar"(click)="limpar()">Limpar</button>
+      </div>
+    </form>
+  
+    <div id="div-lista">
+      @for (elem of lista_cidades; track elem.idCidade) {
+        <div class="div-item">
+          {{ elem.idCidade }}. {{ elem.nomeC }} - N° de Eleitores: {{ elem.qtd_eleitores }}
+        </div>
+      } @empty {
+        <div class="div-item">Nenhum Item Adicionado</div>
+      }
+    </div>
+  </div>
+  
