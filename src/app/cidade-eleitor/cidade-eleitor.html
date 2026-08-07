@@ -17,7 +17,15 @@
     <div id="div-lista">
       @for (elem of lista_cidades; track elem.idCidade) {
         <div class="div-item">
-          {{ elem.idCidade }}. {{ elem.nomeC }} - N° de Eleitores: {{ elem.qtd_eleitores }}
+          <span class="info-item">
+            {{ elem.idCidade }}. {{ elem.nomeC }} - N° de Eleitores: {{ elem.qtd_eleitores }}
+          </span>
+    
+          <!-- Novos botões de ação -->
+          <div class="acoes-item">
+            <button type="button" class="btn-editar" (click)="editarCidade(elem)">Editar</button>
+            <button type="button" class="btn-excluir" (click)="excluirCidade(elem.idCidade)">Excluir</button>
+          </div>
         </div>
       } @empty {
         <div class="div-item">Nenhum Item Adicionado</div>

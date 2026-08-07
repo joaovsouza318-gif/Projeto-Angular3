@@ -34,5 +34,15 @@ export class Cidades {
     this.status = true
 
   }
+// Excluir um item da lista pelo ID
+  excluirCidade(id: number) {
+    this.lista_cidades = this.lista_cidades.filter(c => c.idCidade !== id);
+  }
 
+// Preencher os inputs para edição
+  editarCidade(cidade: any) {
+    this.nome_cidade = cidade.nomeC;
+    this.quantidade_eleitores = cidade.qtd_eleitores;
+    // Dica: você pode salvar o ID da cidade sendo editada para atualizar o registro em vez de criar um novo ao clicar em Adicionar.
+}
 }
