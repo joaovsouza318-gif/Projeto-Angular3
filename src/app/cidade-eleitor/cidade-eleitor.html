@@ -9,8 +9,8 @@
       <input type="number" name="qtd_eleitores" id="qtd_eleitores" required [(ngModel)]="quantidade_eleitores" />
   
       <div id="btns">
-        <button type="button" id="btnAdicionar" (click)="addCidade()">Adicionar</button>
-        <button type="reset" id="btnLimpar"(click)="limpar()">Limpar</button>
+        <button (click)="salvarCidade()"> {{ idEditando !== null ? 'Atualizar' : 'Adicionar' }} </button>
+        <button *ngIf="idEditando !== null" (click)="limparFormulario()"> Cancelar Edição </button>
       </div>
     </form>
   
